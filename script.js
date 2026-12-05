@@ -48,7 +48,7 @@ const ac = document.querySelector("#ac");
 const dot = document.querySelector("#dot");
 const backspace = document.querySelector("#backspace");
 
-function initiate() {
+function reset() {
   a = "";
   b = "";
   operator = null;
@@ -63,10 +63,10 @@ let b;
 let operator;
 let state;
 
-initiate();
+reset();
 
 digits.forEach(button => {
-  button.addEventListener("click", e => {
+  button.addEventListener("click", () => {
     const value = button.dataset.value;
     if (value === ".") {
       dot.disabled = true;
@@ -103,7 +103,7 @@ digits.forEach(button => {
 });
 
 operators.forEach(button => {
-  button.addEventListener("click", e => {
+  button.addEventListener("click", () => {
     const value = button.dataset.value;
     dot.disabled = false;
 
@@ -112,7 +112,7 @@ operators.forEach(button => {
         return;
       case "C":
         if (operator === "divide" && b == 0) {
-          initiate();
+          reset();
           displayValue.textContent = "ERROR";
           return;
         }
@@ -129,11 +129,11 @@ operators.forEach(button => {
   })
 });
 
-equals.addEventListener("click", e => {
+equals.addEventListener("click", () => {
   switch (state) {
     case "C":
       if (operator === "divide" && b == 0) {
-        initiate();
+        reset();
         displayValue.textContent = "ERROR";
       } else {
         dot.disabled = false;
@@ -146,28 +146,29 @@ equals.addEventListener("click", e => {
   }
 });
 
-ac.addEventListener("click", e => {
-  initiate();
+ac.addEventListener("click", () => {
+  reset();
 });
 
-backspace.addEventListener("click", e => {
+backspace.addEventListener("click", () => {
   switch (state) {
     case "S":
       break;
     case "A":
     case "B":
     case "R":
-      if (a.length == 1) {
-        initiate();
+      if (a.includes("e")) {
+        break; // ignore when a is too big or too small
+      }
+      if (a.length == 1 || (a.length === 2 && a.startsWith("-"))) {
+        reset();
       } else {
         a = a.slice(0, -1);
         operator = null;
         state = "A";
         displayValue.textContent = a;
         displayOperator.textContent = "N/A";
-        if (!a.includes(".")) {
-          dot.disabled = false;
-        }
+        dot.disabled = a.includes(".");
       }
       break;
     case "C":
