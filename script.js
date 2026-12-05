@@ -116,7 +116,7 @@ digits.forEach(button => {
   button.addEventListener("click", () => {
     const current = state === "A" ? a : state === "C" ? b : "";   // new
     if (current.length >= MAX_LENGTH) return;
-    
+
     const value = button.dataset.value;
     if (value === ".") {
       dot.disabled = true;
@@ -177,3 +177,40 @@ equals.addEventListener("click", () => {
 });
 
 reset();
+
+// Keyboard support
+
+const KEY_SELECTORS = {
+  "+": '[data-value="plus"]',
+  "-": '[data-value="minus"]',
+  "*": '[data-value="multiply"]',
+  "/": '[data-value="divide"]',
+  ".": "#dot",
+  "=": "#equals",
+  "Enter": "#equals",
+  "Backspace": "#backspace",
+  "Escape": "#ac",
+};
+
+for (let i = 0; i <= 9; i++) {
+  KEY_SELECTORS[i] = `.digit[data-value="${i}"]`;
+}
+
+document.addEventListener("keydown", event => {
+  // leave browser shortcuts alone, such as Cmd + - to zoom
+  if (event.ctrlKey || event.metaKey || event.altKey) return;
+
+  // let Enter press a button that was reached with Tab
+  if (event.key === "Enter" && event.target.matches("button")) return;
+
+  const selector = KEY_SELECTORS[event.key];
+  if (!selector) return;
+
+  event.preventDefault(); // e.g. stops "/" opening quick find in Firefox
+  document.activeElement.blur();
+  document.querySelector(selector).click();
+});
+
+document.querySelectorAll("#calculator button").forEach(button => {
+  button.addEventListener("mousedown", event => event.preventDefault());
+});
