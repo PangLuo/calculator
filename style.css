@@ -8,18 +8,18 @@ body {
   font-size: xx-large;
 }
 
-#display-value {
-  display: block;
-  text-align: right;
-  background-color: lightgray;
-}
-
 #calculator {
   display: flex;
   flex-direction: column;
   width: 100%;
   max-width: 800px;
   gap: 20px;
+}
+
+#display-value {
+  display: block;
+  text-align: right;
+  background-color: lightgray;
 }
 
 .row {

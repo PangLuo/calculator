@@ -13,6 +13,21 @@ let b;
 let operator;
 let state;
 
+function updateBackspace() {
+  backspace.disabled = state !== "A" && state !== "C";
+}
+
+function reset() {
+  displayValue.textContent = "0";
+  state = "S";
+  updateBackspace();
+  a = "";
+  b = "";
+  operator = null;
+  setActiveOperator(null);
+  dot.disabled = false;
+}
+
 function add(a, b) {
   return a + b;
 }
@@ -48,21 +63,6 @@ function operate(operator, a, b) {
   return ans;
 }
 
-function format(n) {
-  return String(Number(n.toFixed(DECIMAL_PLACES)));
-}
-
-function reset() {
-  a = "";
-  b = "";
-  operator = null;
-  state = "S";
-  displayValue.textContent = "0";
-  setActiveOperator(null);
-  dot.disabled = false;
-  updateBackspace();
-}
-
 function calculate() {
   const result = operate(operator, Number(a), Number(b));
   if (!Number.isFinite(result)) {
@@ -75,8 +75,8 @@ function calculate() {
   return true;
 }
 
-function updateBackspace() {
-  backspace.disabled = state !== "A" && state !== "C";
+function format(n) {
+  return String(Number(n.toFixed(DECIMAL_PLACES)));
 }
 
 function setActiveOperator(activeButton) {
@@ -84,6 +84,32 @@ function setActiveOperator(activeButton) {
     button.classList.toggle("active", button === activeButton);
   });
 }
+
+backspace.addEventListener("click", () => {
+  if (state === "A") {
+    a = a.slice(0, -1);
+    if (a === "") {
+      reset();
+    } else {
+      displayValue.textContent = a;
+      dot.disabled = a.includes(".");
+    }
+  } else if (state === "C") {
+    b = b.slice(0, -1);
+    if (b === "") {
+      state = "B";
+      displayValue.textContent = a;
+    } else {
+      displayValue.textContent = b;
+    }
+    dot.disabled = b.includes(".");
+  }
+  updateBackspace();
+});
+
+ac.addEventListener("click", () => {
+  reset();
+});
 
 digits.forEach(button => {
   button.addEventListener("click", () => {
@@ -129,47 +155,21 @@ operators.forEach(button => {
     if (state === "S") return;
     if (state === "C" && !calculate()) return;
 
-    dot.disabled = false;
     state = "B";
+    updateBackspace();
     operator = button.dataset.value;
     setActiveOperator(button);
-    updateBackspace();
+    dot.disabled = false;
   });
 });
 
 equals.addEventListener("click", () => {
   if (state !== "C" || !calculate()) return;
 
-  dot.disabled = false;
   state = "R";
+  updateBackspace();
   setActiveOperator(null);
-  updateBackspace();
-});
-
-ac.addEventListener("click", () => {
-  reset();
-});
-
-backspace.addEventListener("click", () => {
-  if (state === "A") {
-    a = a.slice(0, -1);
-    if (a === "") {
-      reset();
-    } else {
-      displayValue.textContent = a;
-      dot.disabled = a.includes(".");
-    }
-  } else if (state === "C") {
-    b = b.slice(0, -1);
-    if (b === "") {
-      state = "B";
-      displayValue.textContent = a;
-    } else {
-      displayValue.textContent = b;
-    }
-    dot.disabled = b.includes(".");
-  }
-  updateBackspace();
+  dot.disabled = false;
 });
 
 reset();
