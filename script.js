@@ -63,6 +63,18 @@ function reset() {
   dot.disabled = false;
 }
 
+function calculate() {
+  const result = operate(operator, Number(a), Number(b));
+  if (!Number.isFinite(result)) {
+    reset();
+    displayValue.textContent = "ERROR";
+    return false;
+  }
+  a = format(result);
+  displayValue.textContent = a;
+  return true;
+}
+
 let a;
 let b;
 let operator;
@@ -109,46 +121,22 @@ digits.forEach(button => {
 
 operators.forEach(button => {
   button.addEventListener("click", () => {
-    const value = button.dataset.value;
+    if (state === "S") return;
+    if (state === "C" && !calculate()) return;
+
     dot.disabled = false;
-
-    switch (state) {
-      case "S":
-        return;
-      case "C":
-        if (operator === "divide" && b == 0) {
-          reset();
-          displayValue.textContent = "ERROR";
-          return;
-        }
-        else {
-          a = format(operate(operator, Number(a), Number(b)));
-          displayValue.textContent = a;
-        }
-        break;
-    }
-
     state = "B";
-    operator = value;
+    operator = button.dataset.value;
     displayOperator.textContent = button.textContent;
-  })
+  });
 });
 
 equals.addEventListener("click", () => {
-  switch (state) {
-    case "C":
-      if (operator === "divide" && b == 0) {
-        reset();
-        displayValue.textContent = "ERROR";
-      } else {
-        dot.disabled = false;
-        state = "R";
-        a = format(operate(operator, Number(a), Number(b)));
-        displayValue.textContent = a;
-        displayOperator.textContent = "N/A";
-      }
-      break;
-  }
+  if (state !== "C" || !calculate()) return;
+
+  dot.disabled = false;
+  state = "R";
+  displayOperator.textContent = "N/A";
 });
 
 ac.addEventListener("click", () => {
