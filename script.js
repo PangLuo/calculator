@@ -1,5 +1,19 @@
 const DECIMAL_PLACES = 10;
 
+const digits = document.querySelectorAll(".digit");
+const displayValue = document.querySelector("#display-value");
+const displayOperator = document.querySelector("#display-operator");
+const operators = document.querySelectorAll(".operator");
+const equals = document.querySelector("#equals");
+const ac = document.querySelector("#ac");
+const dot = document.querySelector("#dot");
+const backspace = document.querySelector("#backspace");
+
+let a;
+let b;
+let operator;
+let state;
+
 function add(a, b) {
   return a + b;
 }
@@ -44,15 +58,6 @@ function deleteLastChar(text) {
   return next === "-0" ? "0" : next;
 }
 
-const digits = document.querySelectorAll(".digit");
-const displayValue = document.querySelector("#display-value");
-const displayOperator = document.querySelector("#display-operator");
-const operators = document.querySelectorAll(".operator");
-const equals = document.querySelector("#equals");
-const ac = document.querySelector("#ac");
-const dot = document.querySelector("#dot");
-const backspace = document.querySelector("#backspace");
-
 function reset() {
   a = "";
   b = "";
@@ -74,13 +79,6 @@ function calculate() {
   displayValue.textContent = a;
   return true;
 }
-
-let a;
-let b;
-let operator;
-let state;
-
-reset();
 
 digits.forEach(button => {
   button.addEventListener("click", () => {
@@ -145,15 +143,13 @@ ac.addEventListener("click", () => {
 
 backspace.addEventListener("click", () => {
   switch (state) {
-    case "S":
-      break;
     case "A":
     case "B":
     case "R":
       if (a.includes("e")) {
         break; // ignore when a is too big or too small
       }
-      if (a.length == 1 || (a.length === 2 && a.startsWith("-"))) {
+      if (a.length === 1 || (a.length === 2 && a.startsWith("-"))) {
         reset();
       } else {
         a = deleteLastChar(a);
@@ -165,7 +161,7 @@ backspace.addEventListener("click", () => {
       }
       break;
     case "C":
-      if (b.length == 1) {
+      if (b.length === 1) {
         b = "";
         state = "B";
         displayValue.textContent = a;
@@ -178,3 +174,5 @@ backspace.addEventListener("click", () => {
       break;
   }
 });
+
+reset();
