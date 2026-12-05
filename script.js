@@ -1,13 +1,12 @@
 const DECIMAL_PLACES = 10;
 
-const digits = document.querySelectorAll(".digit");
 const displayValue = document.querySelector("#display-value");
-const displayOperator = document.querySelector("#display-operator");
-const operators = document.querySelectorAll(".operator");
-const equals = document.querySelector("#equals");
-const ac = document.querySelector("#ac");
-const dot = document.querySelector("#dot");
 const backspace = document.querySelector("#backspace");
+const ac = document.querySelector("#ac");
+const digits = document.querySelectorAll(".digit");
+const operators = document.querySelectorAll(".operator");
+const dot = document.querySelector("#dot");
+const equals = document.querySelector("#equals");
 
 let a;
 let b;
@@ -59,7 +58,7 @@ function reset() {
   operator = null;
   state = "S";
   displayValue.textContent = "0";
-  displayOperator.textContent = "N/A";
+  setActiveOperator(null);
   dot.disabled = false;
   updateBackspace();
 }
@@ -78,6 +77,12 @@ function calculate() {
 
 function updateBackspace() {
   backspace.disabled = state !== "A" && state !== "C";
+}
+
+function setActiveOperator(activeButton) {
+  operators.forEach(button => {
+    button.classList.toggle("active", button === activeButton);
+  });
 }
 
 digits.forEach(button => {
@@ -127,7 +132,7 @@ operators.forEach(button => {
     dot.disabled = false;
     state = "B";
     operator = button.dataset.value;
-    displayOperator.textContent = button.textContent;
+    setActiveOperator(button);
     updateBackspace();
   });
 });
@@ -137,7 +142,7 @@ equals.addEventListener("click", () => {
 
   dot.disabled = false;
   state = "R";
-  displayOperator.textContent = "N/A";
+  setActiveOperator(null);
   updateBackspace();
 });
 

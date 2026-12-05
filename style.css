@@ -8,8 +8,7 @@ body {
   font-size: xx-large;
 }
 
-#display-value,
-#display-operator {
+#display-value {
   display: block;
   text-align: right;
   background-color: lightgray;
@@ -33,4 +32,10 @@ body {
   flex: 1;
   height: 80px;
   font: inherit;
+}
+
+.row button.operator.active {
+  background-color: #ff9500;
+  border-color: #ff9500;
+  color: white;
 }
