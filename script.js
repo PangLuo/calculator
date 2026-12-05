@@ -53,11 +53,6 @@ function format(n) {
   return String(Number(n.toFixed(DECIMAL_PLACES)));
 }
 
-function deleteLastChar(text) {
-  const next = text.slice(0, -1);
-  return next === "-0" ? "0" : next;
-}
-
 function reset() {
   a = "";
   b = "";
@@ -66,6 +61,7 @@ function reset() {
   displayValue.textContent = "0";
   displayOperator.textContent = "N/A";
   dot.disabled = false;
+  updateBackspace();
 }
 
 function calculate() {
@@ -78,6 +74,10 @@ function calculate() {
   a = format(result);
   displayValue.textContent = a;
   return true;
+}
+
+function updateBackspace() {
+  backspace.disabled = state !== "A" && state !== "C";
 }
 
 digits.forEach(button => {
@@ -114,6 +114,8 @@ digits.forEach(button => {
         displayValue.textContent = b;
         break;
     }
+
+    updateBackspace();
   })
 });
 
@@ -126,6 +128,7 @@ operators.forEach(button => {
     state = "B";
     operator = button.dataset.value;
     displayOperator.textContent = button.textContent;
+    updateBackspace();
   });
 });
 
@@ -135,6 +138,7 @@ equals.addEventListener("click", () => {
   dot.disabled = false;
   state = "R";
   displayOperator.textContent = "N/A";
+  updateBackspace();
 });
 
 ac.addEventListener("click", () => {
@@ -142,37 +146,25 @@ ac.addEventListener("click", () => {
 });
 
 backspace.addEventListener("click", () => {
-  switch (state) {
-    case "A":
-    case "B":
-    case "R":
-      if (a.includes("e")) {
-        break; // ignore when a is too big or too small
-      }
-      if (a.length === 1 || (a.length === 2 && a.startsWith("-"))) {
-        reset();
-      } else {
-        a = deleteLastChar(a);
-        operator = null;
-        state = "A";
-        displayValue.textContent = a;
-        displayOperator.textContent = "N/A";
-        dot.disabled = a.includes(".");
-      }
-      break;
-    case "C":
-      if (b.length === 1) {
-        b = "";
-        state = "B";
-        displayValue.textContent = a;
-        dot.disabled = false;
-      } else {
-        b = deleteLastChar(b);
-        displayValue.textContent = b;
-        dot.disabled = b.includes(".");
-      }
-      break;
+  if (state === "A") {
+    a = a.slice(0, -1);
+    if (a === "") {
+      reset();
+    } else {
+      displayValue.textContent = a;
+      dot.disabled = a.includes(".");
+    }
+  } else if (state === "C") {
+    b = b.slice(0, -1);
+    if (b === "") {
+      state = "B";
+      displayValue.textContent = a;
+    } else {
+      displayValue.textContent = b;
+    }
+    dot.disabled = b.includes(".");
   }
+  updateBackspace();
 });
 
 reset();

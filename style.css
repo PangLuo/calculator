@@ -12,6 +12,7 @@ body {
 #display-operator {
   display: block;
   text-align: right;
+  background-color: lightgray;
 }
 
 #calculator {
