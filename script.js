@@ -74,12 +74,13 @@ digits.forEach(button => {
 
     switch (state) {
       case "S":
+      case "R":
         state = "A";
-        a = value;
+        a = value === "." ? "0." : value;
         displayValue.textContent = a;
         break;
       case "A":
-        if (a === "0" && value !== "dot") {
+        if (a === "0" && value !== ".") {
           a = "";
         }
         a += value;
@@ -87,20 +88,15 @@ digits.forEach(button => {
         break;
       case "B":
         state = "C";
-        b = value;
+        b = value === "." ? "0." : value;
         displayValue.textContent = b;
         break;
       case "C":
-        if (b === "0" && value !== "dot") {
+        if (b === "0" && value !== ".") {
           b = "";
         }
         b += value;
         displayValue.textContent = b;
-        break;
-      case "R":
-        state = "A";
-        a = value;
-        displayValue.textContent = a;
         break;
     }
   })
@@ -118,6 +114,7 @@ operators.forEach(button => {
         if (operator === "divide" && b == 0) {
           initiate();
           displayValue.textContent = "ERROR";
+          return;
         }
         else {
           a = format(operate(operator, Number(a), Number(b)));
@@ -133,14 +130,13 @@ operators.forEach(button => {
 });
 
 equals.addEventListener("click", e => {
-  dot.disabled = false;
-
   switch (state) {
     case "C":
       if (operator === "divide" && b == 0) {
         initiate();
         displayValue.textContent = "ERROR";
       } else {
+        dot.disabled = false;
         state = "R";
         a = format(operate(operator, Number(a), Number(b)));
         displayValue.textContent = a;
