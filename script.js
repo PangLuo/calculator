@@ -39,6 +39,11 @@ function format(n) {
   return String(Number(n.toFixed(DECIMAL_PLACES)));
 }
 
+function deleteLastChar(text) {
+  const next = text.slice(0, -1);
+  return next === "-0" ? "0" : next;
+}
+
 const digits = document.querySelectorAll(".digit");
 const displayValue = document.querySelector("#display-value");
 const displayOperator = document.querySelector("#display-operator");
@@ -163,7 +168,7 @@ backspace.addEventListener("click", () => {
       if (a.length == 1 || (a.length === 2 && a.startsWith("-"))) {
         reset();
       } else {
-        a = a.slice(0, -1);
+        a = deleteLastChar(a);
         operator = null;
         state = "A";
         displayValue.textContent = a;
@@ -178,11 +183,9 @@ backspace.addEventListener("click", () => {
         displayValue.textContent = a;
         dot.disabled = false;
       } else {
-        b = b.slice(0, -1);
+        b = deleteLastChar(b);
         displayValue.textContent = b;
-        if (!b.includes(".")) {
-          dot.disabled = false;
-        }
+        dot.disabled = b.includes(".");
       }
       break;
   }
