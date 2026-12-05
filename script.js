@@ -39,12 +39,20 @@ function format(n) {
   return String(Number(n.toFixed(DECIMAL_PLACES)));
 }
 
+digits = document.querySelectorAll(".digit");
+display = document.querySelector("#display");
+operators = document.querySelectorAll(".operator");
+equals = document.querySelector("#equals");
+ac = document.querySelector("#ac");
+dot = document.querySelector("#dot");
+
 function initiate() {
   a = "";
   b = "";
   operator = null;
   state = "S";
   display.textContent = "0";
+  dot.disabled = false;
 }
 
 let a;
@@ -52,17 +60,14 @@ let b;
 let operator;
 let state;
 
-digits = document.querySelectorAll(".digit");
-display = document.querySelector("#display");
-operators = document.querySelectorAll(".operator");
-equals = document.querySelector("#equals");
-ac = document.querySelector("#ac");
-
 initiate();
 
 digits.forEach(button => {
   button.addEventListener("click", e => {
     const value = button.dataset.value;
+    if (value === ".") {
+      dot.disabled = true;
+    }
 
     switch (state) {
       case "S":
@@ -95,6 +100,7 @@ digits.forEach(button => {
 operators.forEach(button => {
   button.addEventListener("click", e => {
     const value = button.dataset.value;
+    dot.disabled = false;
 
     switch (state) {
       case "S":
@@ -117,6 +123,8 @@ operators.forEach(button => {
 });
 
 equals.addEventListener("click", e => {
+  dot.disabled = false;
+  
   switch (state) {
     case "C":
       if (operator === "divide" && b == 0) {
