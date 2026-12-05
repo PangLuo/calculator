@@ -8,7 +8,12 @@ body {
   font-size: xx-large;
 }
 
-#display {
+#display-value {
+  display: block;
+  text-align: right;
+}
+
+#display-operator {
   display: block;
   text-align: right;
 }

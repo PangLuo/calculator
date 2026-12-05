@@ -39,20 +39,22 @@ function format(n) {
   return String(Number(n.toFixed(DECIMAL_PLACES)));
 }
 
-digits = document.querySelectorAll(".digit");
-display = document.querySelector("#display");
-operators = document.querySelectorAll(".operator");
-equals = document.querySelector("#equals");
-ac = document.querySelector("#ac");
-dot = document.querySelector("#dot");
-backspace = document.querySelector("#backspace");
+const digits = document.querySelectorAll(".digit");
+const displayValue = document.querySelector("#display-value");
+const displayOperator = document.querySelector("#display-operator");
+const operators = document.querySelectorAll(".operator");
+const equals = document.querySelector("#equals");
+const ac = document.querySelector("#ac");
+const dot = document.querySelector("#dot");
+const backspace = document.querySelector("#backspace");
 
 function initiate() {
   a = "";
   b = "";
   operator = null;
   state = "S";
-  display.textContent = "0";
+  displayValue.textContent = "0";
+  displayOperator.textContent = "N/A";
   dot.disabled = false;
 }
 
@@ -74,25 +76,25 @@ digits.forEach(button => {
       case "S":
         state = "A";
         a = value;
-        display.textContent = a;
+        displayValue.textContent = a;
         break;
       case "A":
         a += value;
-        display.textContent = a;
+        displayValue.textContent = a;
         break;
       case "B":
         state = "C";
         b = value;
-        display.textContent = b;
+        displayValue.textContent = b;
         break;
       case "C":
         b += value;
-        display.textContent = b;
+        displayValue.textContent = b;
         break;
       case "R":
         state = "A";
         a = value;
-        display.textContent = a;
+        displayValue.textContent = a;
         break;
     }
   })
@@ -109,17 +111,18 @@ operators.forEach(button => {
       case "C":
         if (operator === "divide" && b == 0) {
           initiate();
-          display.textContent = "ERROR";
+          displayValue.textContent = "ERROR";
         }
         else {
           a = format(operate(operator, Number(a), Number(b)));
-          display.textContent = a;
+          displayValue.textContent = a;
         }
         break;
     }
 
     state = "B";
     operator = value;
+    displayOperator.textContent = button.textContent;
   })
 });
 
@@ -130,11 +133,12 @@ equals.addEventListener("click", e => {
     case "C":
       if (operator === "divide" && b == 0) {
         initiate();
-        display.textContent = "ERROR";
+        displayValue.textContent = "ERROR";
       } else {
         state = "R";
         a = format(operate(operator, Number(a), Number(b)));
-        display.textContent = a;
+        displayValue.textContent = a;
+        displayOperator.textContent = "N/A";
       }
       break;
   }
@@ -157,7 +161,8 @@ backspace.addEventListener("click", e => {
         a = a.slice(0, -1);
         operator = null;
         state = "A";
-        display.textContent = a;
+        displayValue.textContent = a;
+        displayOperator.textContent = "N/A";
         if (!a.includes(".")) {
           dot.disabled = false;
         }
@@ -167,15 +172,16 @@ backspace.addEventListener("click", e => {
       if (b.length == 1) {
         b = "";
         state = "B";
-        display.textContent = a;
+        displayValue.textContent = a;
         dot.disabled = false;
       } else {
         b = b.slice(0, -1);
-        display.textContent = b;
+        displayValue.textContent = b;
         if (!b.includes(".")) {
           dot.disabled = false;
         }
       }
+      displayOperator.textContent = button.textContent;
       break;
   }
 });
