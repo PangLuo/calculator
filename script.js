@@ -1,4 +1,5 @@
-const DECIMAL_PLACES = 10;
+const MAX_LENGTH = 12;
+const PRECISION = 12;
 
 const displayValue = document.querySelector("#display-value");
 const backspace = document.querySelector("#backspace");
@@ -76,7 +77,7 @@ function calculate() {
 }
 
 function format(n) {
-  return String(Number(n.toFixed(DECIMAL_PLACES)));
+  return String(Number(n.toPrecision(PRECISION)));
 }
 
 function setActiveOperator(activeButton) {
@@ -113,6 +114,9 @@ ac.addEventListener("click", () => {
 
 digits.forEach(button => {
   button.addEventListener("click", () => {
+    const current = state === "A" ? a : state === "C" ? b : "";   // new
+    if (current.length >= MAX_LENGTH) return;
+    
     const value = button.dataset.value;
     if (value === ".") {
       dot.disabled = true;

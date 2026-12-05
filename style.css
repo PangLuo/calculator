@@ -20,6 +20,7 @@ body {
   display: block;
   text-align: right;
   background-color: lightgray;
+  overflow-x: auto;
 }
 
 .row {
