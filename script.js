@@ -79,6 +79,9 @@ digits.forEach(button => {
         displayValue.textContent = a;
         break;
       case "A":
+        if (a === "0" && value !== "dot") {
+          a = "";
+        }
         a += value;
         displayValue.textContent = a;
         break;
@@ -88,6 +91,9 @@ digits.forEach(button => {
         displayValue.textContent = b;
         break;
       case "C":
+        if (b === "0" && value !== "dot") {
+          b = "";
+        }
         b += value;
         displayValue.textContent = b;
         break;
