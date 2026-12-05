@@ -45,6 +45,7 @@ operators = document.querySelectorAll(".operator");
 equals = document.querySelector("#equals");
 ac = document.querySelector("#ac");
 dot = document.querySelector("#dot");
+backspace = document.querySelector("#backspace");
 
 function initiate() {
   a = "";
@@ -124,7 +125,7 @@ operators.forEach(button => {
 
 equals.addEventListener("click", e => {
   dot.disabled = false;
-  
+
   switch (state) {
     case "C":
       if (operator === "divide" && b == 0) {
@@ -141,4 +142,40 @@ equals.addEventListener("click", e => {
 
 ac.addEventListener("click", e => {
   initiate();
+});
+
+backspace.addEventListener("click", e => {
+  switch (state) {
+    case "S":
+      break;
+    case "A":
+    case "B":
+    case "R":
+      if (a.length == 1) {
+        initiate();
+      } else {
+        a = a.slice(0, -1);
+        operator = null;
+        state = "A";
+        display.textContent = a;
+        if (!a.includes(".")) {
+          dot.disabled = false;
+        }
+      }
+      break;
+    case "C":
+      if (b.length == 1) {
+        b = "";
+        state = "B";
+        display.textContent = a;
+        dot.disabled = false;
+      } else {
+        b = b.slice(0, -1);
+        display.textContent = b;
+        if (!b.includes(".")) {
+          dot.disabled = false;
+        }
+      }
+      break;
+  }
 });
