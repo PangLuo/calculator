@@ -183,7 +183,6 @@ backspace.addEventListener("click", e => {
           dot.disabled = false;
         }
       }
-      displayOperator.textContent = button.textContent;
       break;
   }
 });
