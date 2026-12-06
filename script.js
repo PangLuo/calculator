@@ -200,17 +200,14 @@ document.addEventListener("keydown", event => {
   // leave browser shortcuts alone, such as Cmd + - to zoom
   if (event.ctrlKey || event.metaKey || event.altKey) return;
 
-  // let Enter press a button that was reached with Tab
-  if (event.key === "Enter" && event.target.matches("button")) return;
-
   const selector = KEY_SELECTORS[event.key];
   if (!selector) return;
 
-  event.preventDefault(); // e.g. stops "/" opening quick find in Firefox
-  document.activeElement.blur();
+  event.preventDefault();
   document.querySelector(selector).click();
 });
 
 document.querySelectorAll("#calculator button").forEach(button => {
+  button.tabIndex = -1;
   button.addEventListener("mousedown", event => event.preventDefault());
 });
